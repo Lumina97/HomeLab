@@ -1,0 +1,20 @@
+# Lab 1 - Windows Server Initial Configuration
+
+## Goal
+
+Prepare a clean Windows Server installation to become the first server in a new Active Directory environment.
+
+## Completed
+
+- Installed Windows Server
+- Configured networking
+        Had to change the Virtual box network settings for both the Server and the overall vm. Changed the Overall Network adapter IPv4 Adress to 192.168.10.1. Set up the windows server to use both a Host-only network adapeter as well as a NAT Adapter to be able to update server and download any programs needed.
+- Assigned static IP
+        Used "New-NetIPAddress" to give server a static IP Address and disable DHCP.
+- Verified connectivity
+        Pinged Server from local windows that is hosting vm's. Ran into issue where Ping did not go through. Cause: Server firewall was blocking ICMP Protocol. Fix: Fully Allowed for now even knowing it can be abused to cause DDOS attacks.
+- Renamed server to DC01 
+
+## Next Objective
+
+Determine which server role is required to create a Windows domain and understand its prerequisites.

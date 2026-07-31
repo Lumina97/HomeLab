@@ -1,0 +1,28 @@
+# Lab 2 - Active Directory Domain Services (AD DS)
+
+## Goal
+
+Transform the standalone Windows Server into the first Domain Controller of a new Active Directory environment.
+
+## Completed
+
+- Installed the Active Directory Domain Services (AD DS) role.
+        Created new Forest named "Home.Lab".
+- Created a new Active Directory forest.
+- Promoted the server to a Domain Controller.
+- Allowed the server to reboot and complete promotion.
+- Verified Active Directory installation.
+    - Opened Active Directory Users and Computers.
+    - Verified DNS was installed and configured.
+    - Confirmed the Domain Controller was functioning correctly.
+
+## Lessons Learned
+
+- Installing the AD DS role does **not** make a server a Domain Controller.
+- Promoting the server creates the Active Directory database and the first domain in the forest.
+- Active Directory relies heavily on DNS to locate domain services.
+- A Domain Controller should have a static IP and a consistent identity on the network.
+
+## Next Objective
+
+Begin managing the domain by creating Organizational Units (OUs), users, groups, and joining a Windows client to the domain.

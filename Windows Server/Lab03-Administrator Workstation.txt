@@ -1,0 +1,28 @@
+# Lab 3 - Administrator Workstation
+
+## Goal
+
+Deploy a dedicated Windows 11 administrator workstation to remotely manage the Active Directory environment without logging directly into the Domain Controller.
+
+## Completed
+
+- Created a Windows 11 virtual machine.
+- Connected the workstation to the internal lab network.
+- Joined the workstation to the `home.lab` domain.
+- Logged in using a domain administrator account.
+- Installed Remote Server Administration Tools (RSAT).
+- Verified remote management of:
+    - Active Directory Users and Computers
+    - DNS
+    - Server Manager
+
+## Lessons Learned
+
+- Domain Controllers are typically managed remotely rather than locally.
+- Server Core can be fully administered from another Windows machine.
+- RSAT provides graphical management tools without requiring a GUI on the server.
+- Separating administrator workstations from servers is a common enterprise security practice.
+
+## Next Objective
+
+Begin organizing Active Directory by creating Organizational Units (OUs), users, and security groups.
