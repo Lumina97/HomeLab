@@ -35,4 +35,4 @@ Each lab includes:
 - Next Steps
 
 ## Architecture
-See images/network_diagram_placeholder.png for a network diagram placeholder.
+See ![HomeLab Network Structure](images/network-structure.png) for a network diagram placeholder.
