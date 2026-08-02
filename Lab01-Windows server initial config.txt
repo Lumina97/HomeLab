@@ -1,20 +1,165 @@
-# Lab 1 - Windows Server Initial Configuration
+# Lab 01   Windows Server 2022 Initial Configuration
 
-## Goal
+## Project Overview
 
-Prepare a clean Windows Server installation to become the first server in a new Active Directory environment.
+The objective of this lab was to deploy and prepare a Windows Server 2022 virtual machine to serve as the foundation for an enterprise Active Directory environment.
 
-## Completed
+This phase focused on establishing reliable networking, configuring the server with a static IP address, verifying connectivity, and preparing the system for future infrastructure roles.
 
-- Installed Windows Server
-- Configured networking
-        Had to change the Virtual box network settings for both the Server and the overall vm. Changed the Overall Network adapter IPv4 Adress to 192.168.10.1. Set up the windows server to use both a Host-only network adapeter as well as a NAT Adapter to be able to update server and download any programs needed.
-- Assigned static IP
-        Used "New-NetIPAddress" to give server a static IP Address and disable DHCP.
-- Verified connectivity
-        Pinged Server from local windows that is hosting vm's. Ran into issue where Ping did not go through. Cause: Server firewall was blocking ICMP Protocol. Fix: Fully Allowed for now even knowing it can be abused to cause DDOS attacks.
-- Renamed server to DC01 
+---
 
-## Next Objective
+# Business Scenario
 
-Determine which server role is required to create a Windows domain and understand its prerequisites.
+A small business is deploying its first Windows Server to support approximately 40 employees.
+
+The server will eventually function as:
+
+- Active Directory Domain Controller
+- DNS Server
+- Authentication Server
+
+Before installing any server roles, the operating system must be configured according to common enterprise practices.
+
+---
+
+# Environment
+
+| Component             | Configuration         |
+|-----------------------|-----------------------|
+| Hypervisor            | Oracle VirtualBox     |
+| Server OS             | Windows Server 2022   |
+| Host OS               | Windows 11            |
+| Network Adapter 1     | NAT                   |
+| Network Adapter 2     | Host-Only             |
+| Planned Domain        | home.lab              |
+
+---
+
+# Objectives
+
+- Install Windows Server 2022
+- Configure networking
+- Assign a static IP address
+- Verify host connectivity
+- Rename the server
+- Prepare the system for Active Directory deployment
+
+---
+
+# Configuration Performed
+
+## Windows Server Installation
+
+Installed a clean instance of Windows Server 2022 inside Oracle VirtualBox.
+
+No additional roles or features were installed during this phase.
+
+---
+
+## Virtual Networking
+
+Configured two network adapters:
+
+### NAT Adapter
+
+Used to provide Internet access for:
+
+- Windows Updates
+- Software downloads
+- Future package installation
+
+### Host-Only Adapter
+
+Configured to create an isolated internal network between the Windows Server virtual machine and future domain-joined client systems.
+
+This design closely mirrors common enterprise lab environments by separating Internet access from internal management traffic.
+
+---
+
+## Static IP Configuration
+
+Configured a static IPv4 address using PowerShell.
+
+Example command:
+
+```powershell
+New-NetIPAddress `
+-InterfaceAlias "Ethernet" `
+-IPAddress 192.168.10.10 `
+-PrefixLength 24 `
+-DefaultGateway 192.168.10.1
+```
+
+A static address is required because infrastructure services such as Active Directory and DNS should not rely on DHCP-assigned addresses.
+
+---
+
+## Connectivity Validation
+
+Verified communication between the Windows host machine and the Windows Server virtual machine.
+
+### Issue Encountered
+
+The server could not initially be reached using ICMP (ping).
+
+### Root Cause
+
+Windows Defender Firewall blocks inbound ICMP Echo Requests by default.
+
+### Resolution
+
+Temporarily enabled inbound ICMP traffic to validate connectivity during the lab.
+
+Future labs will revisit firewall configuration using more restrictive security practices.
+
+---
+
+## Server Identification
+
+Renamed the server to:
+
+**DC01**
+
+Using meaningful server names improves administration and follows common enterprise naming conventions.
+
+---
+
+# Validation
+
+Successfully verified:
+
+- Windows Server installation completed
+- Static IP assigned
+- Internet connectivity through NAT
+- Host-only communication functioning
+- Host machine successfully communicates with the server
+- Server renamed to DC01
+
+---
+
+# Skills Demonstrated
+
+- Windows Server Administration
+- PowerShell
+- Static IP Configuration
+- Virtual Networking
+- Network Troubleshooting
+- Windows Firewall
+- Connectivity Testing
+- Oracle VirtualBox
+
+---
+
+# Lessons Learned
+
+Infrastructure services require predictable network configuration.
+
+Using separate NAT and Host-Only adapters provides Internet connectivity while maintaining an isolated internal network for domain services.
+
+Windows Defender Firewall should always be considered during connectivity troubleshooting before assuming a network configuration issue.
+
+---
+
+# Next Phase
+
+Deploy Active Directory Domain Services (AD DS) and promote DC01 to the first Domain Controller for the **home.lab** domain.

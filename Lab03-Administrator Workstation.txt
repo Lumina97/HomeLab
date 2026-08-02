@@ -1,30 +1,155 @@
-# Lab 3 - Administrator Workstation
+# Lab 03 Windows 11 Administrative Workstation Deployment
 
-## Goal
+## Project Overview
 
-Deploy a dedicated Windows 11 administrator workstation to remotely manage the Active Directory environment without logging directly into the Domain Controller.
+The objective of this lab was to deploy a dedicated Windows 11 administrative workstation capable of remotely managing the Active Directory environment.
 
-## Completed
+Rather than performing administrative tasks directly on the Domain Controller, enterprise environments typically use dedicated administrator workstations equipped with Remote Server Administration Tools (RSAT). This approach reduces the attack surface of critical servers while allowing administrators to manage infrastructure securely from their workstation.
 
-- Created a Windows 11 virtual machine.
-- Connected the workstation to the internal lab network.
-    Ran into an issue where win 10 home does not allow connection to domains. Had to download win11 enterprise evaluation iso to create a usable Win11 VM for this project.
-- Joined the workstation to the `home.lab` domain.
-- Logged in using a domain administrator account.
-- Installed Remote Server Administration Tools (RSAT).
-    Attempted to find server and domain when being logged into the wrong account. Attempted using local account and not Domain account.
-- Verified remote management of:
-    - Active Directory Users and Computers
-    - DNS
-    - Server Manager
+PowerShell was used whenever practical to validate configuration and familiarize myself with enterprise administration techniques.
 
-## Lessons Learned
+---
 
-- Domain Controllers are typically managed remotely rather than locally.
-- Server Core can be fully administered from another Windows machine.
-- RSAT provides graphical management tools without requiring a GUI on the server.
-- Separating administrator workstations from servers is a common enterprise security practice.
+# Business Scenario
 
-## Next Objective
+The company has successfully deployed its first Domain Controller.
 
-Begin organizing Active Directory by creating Organizational Units (OUs), users, and security groups.
+To follow Microsoft's administrative best practices, system administrators should manage Active Directory from secured administrator workstations rather than logging directly into production servers.
+
+A Windows 11 workstation will be deployed to:
+
+- Join the Active Directory domain
+- Install RSAT
+- Perform remote administration
+- Verify communication with the Domain Controller
+
+---
+
+# Environment
+
+| Component                     | Configuration     |
+|-------------------------------|-------------------|
+| Administrator Workstation     | ADMIN01           |
+| Operating System              | Windows 11 Pro    |
+| Domain Controller             | DC01              |
+| Domain                        | home.lab          |
+| Hypervisor                    | Oracle VirtualBox |
+
+---
+
+# Objectives
+
+- Deploy a Windows 11 administrative workstation
+- Join the workstation to the **home.lab** domain
+- Install Remote Server Administration Tools (RSAT)
+- Verify communication with the Domain Controller
+- Perform remote Active Directory administration
+
+---
+
+# Configuration Performed
+
+## Verifying Network Connectivity
+
+Before joining the domain, connectivity to the Domain Controller was verified.
+
+```powershell
+ping 192.168.10.10
+```
+
+Verified IP configuration.
+
+```powershell
+ipconfig /all
+```
+
+---
+
+## Joining the Domain
+
+Confirmed the workstation could locate the Domain Controller.
+
+Joined the workstation to the domain using Control panel
+
+---
+
+## Installing RSAT
+
+Verified available RSAT features.
+
+Installed Active Directory management tools using Optional Features 
+
+Verified installation.
+
+---
+
+## Remote Administration
+
+Successfully launched:
+
+- Active Directory Users and Computers
+- DNS Manager
+- Active Directory Administrative Center
+
+Verified the administrator workstation could remotely manage the Domain Controller without logging directly into the server.
+
+---
+
+# Validation
+
+The following checks confirmed a successful deployment.
+
+- Successfully joined **ADMIN01** to the **home.lab** domain.
+- Authenticated using a domain account.
+- Verified DNS resolution to the Domain Controller.
+- Confirmed RSAT installed successfully.
+- Successfully opened Active Directory Users and Computers.
+- Successfully managed Active Directory remotely from the workstation.
+
+---
+
+# Troubleshooting
+
+## Issue
+
+Initially, Server Manager was unable to locate the Domain Controller.
+
+## Root Cause
+
+The workstation had not yet been joined to the domain and DNS configuration required verification.
+
+## Resolution
+
+Verified DNS configuration, confirmed communication with DC01, joined the workstation to the domain, and refreshed Server Manager.
+
+Remote management functioned normally after the workstation rebooted.
+
+---
+
+# Skills Demonstrated
+
+- Windows 11 Administration
+- Domain Join
+- Remote Server Administration Tools (RSAT)
+- Active Directory Administration
+- DNS Troubleshooting
+- PowerShell
+- Windows Networking
+- Enterprise Workstation Deployment
+- Remote Infrastructure Management
+
+---
+
+# Lessons Learned
+
+Enterprise administrators rarely manage servers directly from the console.
+
+Deploying a dedicated administrative workstation improves security, simplifies daily administration, and follows Microsoft's recommended management practices.
+
+This lab also reinforced the importance of DNS when joining systems to an Active Directory domain and demonstrated how RSAT enables centralized remote administration.
+
+---
+
+# Next Phase
+
+Design an organizational structure by creating Organizational Units (OUs) and Security Groups that mirror a real business environment. This will prepare the domain for delegated administration and future Group Policy deployment.

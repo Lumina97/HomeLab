@@ -1,51 +1,178 @@
-# Lab 4 - Active Directory Organization and Delegation
+# Lab 04 Designing Active Directory Organizational Units & Security Groups
 
-## Goal
+## Project Overview
 
-Organize the `home.lab` domain by creating Organizational Units, user accounts, security groups, and delegated help desk permissions.
+The objective of this lab was to organize the Active Directory environment using Organizational Units (OUs) and Security Groups that mirror a real business structure.
 
-## Completed
+This organizational design provides the foundation for delegated administration, Group Policy deployment, and future access control within the domain.
 
-- Opened Active Directory Users and Computers from the administrator workstation.
-- Created a basic OU structure for the domain.
--Company    
-    -Employees
-        -IT 
-            -Erik
-            -Administrator
+All administrative tasks were completed remotely from the Windows 11 administrator workstation using **Remote Server Administration Tools (RSAT)**.
 
-        -Sales
-            -Sarah Johnson
+---
 
-        -HR 
-            -John G Doe
+# Business Scenario
 
-        -Management
-        
-    - Computers
+The company has successfully deployed its first Active Directory Domain Controller.
 
+As the organization grows, user accounts and computer objects need to be organized into logical departments rather than remaining in the default Active Directory containers.
 
+Departmental Organizational Units and Security Groups will be created to improve administration and prepare the environment for future Group Policy implementation.
 
-- Created test domain user accounts.
-- Created security groups for departments and administrative roles.
-- Added users to the appropriate security groups.
-- Moved user and computer objects into the correct OUs.
-- Created a separate help desk account.
-- Delegated limited permissions to the help desk account.
-    - Reset user passwords.
-    - Require password change at next logon.
-    - Unlock user accounts.
-    - Read basic user account information.
+Departments include:
 
-## Lessons Learned
+- Information Technology
+- Human Resources
+- Sales
+- Management
 
-- Organizational Units are used to organize objects and apply administrative control or Group Policy.
-- Security groups are used to assign permissions and access.
-- Permissions should be granted to groups rather than individual users when possible.
-- Help desk staff do not need Domain Admin privileges to reset passwords or unlock accounts.
-- Delegation of Control allows specific administrative tasks to be assigned without granting full control of the domain.
-- Changes to group membership may require signing out and back in before the new permissions appear in the user's security token.
+---
 
-## Challenges
+# Environment
 
-Ran into not being able to move certain OUs around. Found Checkbox prevent accidental deletion prevented it from being moved. Had to uncheck -> move -> recheck 
+| Component                     | Configuration                         |
+|-------------------------------|---------------------------------------|
+| Domain                        | home.lab                              |
+| Domain Controller             | DC01                                  |
+| Administrative Workstation    | ADMIN01                               |
+| Management Tools              | RSAT                                  |
+| Management Console            | Active Directory Users and Computers  |
+
+---
+
+# Objectives
+
+- Create an enterprise-style Organizational Unit hierarchy
+- Create departmental Security Groups
+- Organize user accounts into the correct departments
+- Prepare the environment for Group Policy deployment
+- Validate the Active Directory structure
+
+---
+
+# Configuration Performed
+
+## Launching Active Directory Administration Tools
+
+Opened **Active Directory Users and Computers** from the RSAT tools installed on the Windows 11 administrative workstation.
+
+Confirmed successful communication with the Domain Controller and verified the **home.lab** domain loaded correctly.
+
+---
+
+## Creating the Organizational Structure
+
+Created a parent Organizational Unit named:
+
+```
+Company
+```
+
+Within the Company Organizational Unit, created departmental OUs for:
+
+-Employees
+    - IT
+    - HR
+    - Sales
+    - Management
+
+The resulting hierarchy resembled a typical enterprise Active Directory environment and provides a logical structure for future administration.
+
+---
+
+## Creating Security Groups
+
+Created Global Security Groups for each department.
+
+Examples include:
+
+- IT_Users
+- HR_Users
+- Sales_Users
+- Management_Users
+
+These groups will later be used to assign permissions to shared resources and simplify access management.
+
+---
+
+## Organizing User Accounts
+
+Moved user accounts from the default Active Directory containers into the appropriate departmental Organizational Units.
+
+Assigned users to their corresponding Security Groups based on department membership.
+
+This organizational structure improves administration and prepares the environment for future Group Policy Objects (GPOs).
+
+---
+
+# Validation
+
+Verified:
+
+- Company Organizational Unit created successfully
+- Departmental Organizational Units visible in Active Directory Users and Computers
+- Security Groups created successfully
+- User accounts located in the correct Organizational Units
+- Users assigned to the correct Security Groups
+
+Confirmed the Active Directory structure accurately reflected the intended company hierarchy.
+
+---
+
+# Troubleshooting
+
+## Issue
+
+Unable to move an Organizational Unit after creating it.
+
+### Root Cause
+
+The Organizational Unit was protected against accidental deletion.
+
+Although intended to prevent accidental removal, this protection also prevents certain move operations.
+
+### Resolution
+
+Removed accidental deletion protection, completed the move operation, then re-enabled protection after the Organizational Unit hierarchy was finalized.
+
+---
+
+## Issue
+
+Initially attempted to organize users within the default **Users** container.
+
+### Resolution
+
+Learned that the default **Users** container is different from an Organizational Unit.
+
+Created a custom Organizational Unit structure and moved user accounts into the new hierarchy instead.
+
+---
+
+# Skills Demonstrated
+
+- Active Directory Users and Computers (RSAT)
+- Organizational Unit Administration
+- Security Group Administration
+- User Account Management
+- Windows Server Administration
+- Enterprise Directory Organization
+- Administrative Troubleshooting
+- Microsoft Best Practices
+
+---
+
+# Lessons Learned
+
+Organizational Units and Security Groups serve different functions within Active Directory.
+
+Organizational Units provide administrative organization and allow Group Policies to be applied to groups of users or computers.
+
+Security Groups simplify permission management by allowing administrators to assign permissions to groups rather than individual users.
+
+Separating organizational structure from security permissions creates a scalable and maintainable Active Directory environment that closely mirrors real-world enterprise deployments.
+
+---
+
+# Next Phase
+
+Implement Group Policy Objects (GPOs) to manage desktop settings, security policies, and administrative controls at the Organizational Unit level.

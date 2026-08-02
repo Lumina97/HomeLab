@@ -1,28 +1,182 @@
-# Lab 2 - Active Directory Domain Services (AD DS)
+# Lab 02 Active Directory Domain Services Deployment
 
-## Goal
+## Project Overview
 
-Transform the standalone Windows Server into the first Domain Controller of a new Active Directory environment.
+The objective of this lab was to deploy Active Directory Domain Services (AD DS) and promote the Windows Server 2022 system to the first Domain Controller within a new Active Directory forest.
 
-## Completed
+This deployment establishes centralized authentication, user management, and directory services that will support all future Windows clients and infrastructure within the lab environment.
 
-- Installed the Active Directory Domain Services (AD DS) role.
-        Created new Forest named "Home.Lab".
-- Created a new Active Directory forest.
-- Promoted the server to a Domain Controller.
-- Allowed the server to reboot and complete promotion.
-- Verified Active Directory installation.
-    - Opened Active Directory Users and Computers.
-    - Verified DNS was installed and configured.
-    - Confirmed the Domain Controller was functioning correctly.
+---
 
-## Lessons Learned
+# Business Scenario
 
-- Installing the AD DS role does **not** make a server a Domain Controller.
-- Promoting the server creates the Active Directory database and the first domain in the forest.
-- Active Directory relies heavily on DNS to locate domain services.
-- A Domain Controller should have a static IP and a consistent identity on the network.
+A growing company with approximately 40 employees requires centralized authentication and identity management.
 
-## Next Objective
+Instead of managing local accounts on every workstation, the organization will deploy Active Directory to provide:
 
-Begin managing the domain by creating Organizational Units (OUs), users, groups, and joining a Windows client to the domain.
+- Centralized user authentication
+- Centralized computer management
+- Organizational structure for departments
+- Group Policy management
+- Secure access to company resources
+
+To accomplish this, the first Windows Server will be promoted to the organization's Domain Controller.
+
+---
+
+# Environment
+
+| Component         | Configuration         |
+|-------------------|-----------------------|
+| Server            | DC01                  |
+| Operating System  | Windows Server 2022   |
+| Hypervisor        | Oracle VirtualBox     |
+| Domain            | home.lab              |
+| Forest            | New Forest            |
+| DNS               | Installed with AD DS  |
+
+---
+
+# Objectives
+
+- Install Active Directory Domain Services
+- Deploy DNS
+- Create a new Active Directory Forest
+- Promote the server to Domain Controller
+- Validate AD DS functionality using PowerShell
+
+---
+
+# Configuration Performed
+
+## Installing AD DS
+
+Verified the Active Directory role was available.
+
+```powershell
+Get-WindowsFeature AD-Domain-Services
+```
+
+Installed the Active Directory Domain Services role including management tools.
+
+```powershell
+Install-WindowsFeature AD-Domain-Services -IncludeManagementTools
+```
+
+Verified successful installation.
+
+```powershell
+Get-WindowsFeature AD-Domain-Services
+```
+
+---
+
+## Promoting the Server
+
+Promoted the server to the first Domain Controller for a new forest.
+
+```powershell
+Install-ADDSForest `
+-DomainName "home.lab" `
+-InstallDNS `
+-Force
+```
+
+The server automatically restarted after promotion.
+
+---
+
+## Verifying Active Directory
+
+Confirmed the current computer belonged to the new domain.
+
+```powershell
+(Get-CimInstance Win32_ComputerSystem).Domain
+```
+
+Result
+
+```
+home.lab
+```
+
+---
+
+Verified Active Directory services were running.
+
+```powershell
+Get-Service NTDS
+```
+
+---
+
+Verified the DNS service.
+
+```powershell
+Get-Service DNS
+```
+
+---
+
+Verified installed server roles.
+
+```powershell
+Get-WindowsFeature | Where Installed
+```
+
+---
+
+# Validation
+
+The following checks confirmed a successful deployment.
+
+- Successfully authenticated using the domain administrator account.
+- Verified the **home.lab** forest was created.
+- Confirmed Active Directory Users and Computers launched successfully.
+- Confirmed DNS was installed and operational.
+- Verified AD DS services were running.
+- Confirmed the Domain Controller reported healthy after reboot.
+
+---
+
+# Troubleshooting
+
+## Issue
+
+Active Directory depends on DNS for authentication and service discovery.
+
+An incorrect DNS configuration can prevent client computers from joining the domain.
+
+## Resolution
+
+Verified the Domain Controller was configured to use its own DNS service and confirmed DNS functionality before proceeding with future labs.
+
+---
+
+# Skills Demonstrated
+
+- Windows Server Administration
+- PowerShell
+- Active Directory Domain Services
+- DNS Administration
+- Domain Controller Deployment
+- Forest Creation
+- Server Role Installation
+- Enterprise Authentication
+- Infrastructure Validation
+
+---
+
+# Lessons Learned
+
+PowerShell provides a fast and repeatable method for deploying and administering Windows Server roles.
+
+Using PowerShell not only speeds deployment but also creates commands that can later be automated for larger enterprise environments.
+
+This lab reinforced the relationship between Active Directory and DNS and demonstrated the importance of verifying services after installation.
+
+---
+
+# Next Phase
+
+Deploy a Windows 11 administrative workstation, join it to the **home.lab** domain, and install Remote Server Administration Tools (RSAT) to manage the environment remotely.
