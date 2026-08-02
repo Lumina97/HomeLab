@@ -8,9 +8,11 @@ Deploy a dedicated Windows 11 administrator workstation to remotely manage the A
 
 - Created a Windows 11 virtual machine.
 - Connected the workstation to the internal lab network.
+    Ran into an issue where win 10 home does not allow connection to domains. Had to download win11 enterprise evaluation iso to create a usable Win11 VM for this project.
 - Joined the workstation to the `home.lab` domain.
 - Logged in using a domain administrator account.
 - Installed Remote Server Administration Tools (RSAT).
+    Attempted to find server and domain when being logged into the wrong account. Attempted using local account and not Domain account.
 - Verified remote management of:
     - Active Directory Users and Computers
     - DNS

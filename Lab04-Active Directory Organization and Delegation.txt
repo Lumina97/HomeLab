@@ -1,0 +1,51 @@
+# Lab 4 - Active Directory Organization and Delegation
+
+## Goal
+
+Organize the `home.lab` domain by creating Organizational Units, user accounts, security groups, and delegated help desk permissions.
+
+## Completed
+
+- Opened Active Directory Users and Computers from the administrator workstation.
+- Created a basic OU structure for the domain.
+-Company    
+    -Employees
+        -IT 
+            -Erik
+            -Administrator
+
+        -Sales
+            -Sarah Johnson
+
+        -HR 
+            -John G Doe
+
+        -Management
+        
+    - Computers
+
+
+
+- Created test domain user accounts.
+- Created security groups for departments and administrative roles.
+- Added users to the appropriate security groups.
+- Moved user and computer objects into the correct OUs.
+- Created a separate help desk account.
+- Delegated limited permissions to the help desk account.
+    - Reset user passwords.
+    - Require password change at next logon.
+    - Unlock user accounts.
+    - Read basic user account information.
+
+## Lessons Learned
+
+- Organizational Units are used to organize objects and apply administrative control or Group Policy.
+- Security groups are used to assign permissions and access.
+- Permissions should be granted to groups rather than individual users when possible.
+- Help desk staff do not need Domain Admin privileges to reset passwords or unlock accounts.
+- Delegation of Control allows specific administrative tasks to be assigned without granting full control of the domain.
+- Changes to group membership may require signing out and back in before the new permissions appear in the user's security token.
+
+## Challenges
+
+Ran into not being able to move certain OUs around. Found Checkbox prevent accidental deletion prevented it from being moved. Had to uncheck -> move -> recheck 
