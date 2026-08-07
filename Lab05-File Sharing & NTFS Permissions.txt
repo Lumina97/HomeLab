@@ -1,0 +1,252 @@
+# Active Directory File Sharing & NTFS Permissions Lab
+
+## Overview
+
+This lab expands the Windows Server Active Directory environment by implementing centralized file sharing, SMB permissions, NTFS security permissions, and role-based access control.
+
+The goal was to simulate a small business environment where users receive access to shared resources based on their assigned security groups rather than individual permissions.
+
+## Environment
+
+### Domain Controller
+
+**DC01**
+
+* Windows Server 2022 Server Core
+* Active Directory Domain Services
+* DNS
+* Group Policy Management
+* SMB File Sharing
+
+### Administrator Workstation
+
+**Windows 11 Admin VM**
+
+* Domain joined workstation
+* Used for remote administration
+* RSAT management tools
+* Active Directory management
+* Group Policy management
+
+---
+
+# Objectives
+
+* Create a structured file share environment
+* Configure SMB share permissions
+* Configure NTFS permissions using security groups
+* Implement least-privilege access
+* Test user access based on group membership
+
+---
+
+# File Share Structure
+
+Created a centralized company share:
+
+```
+C:\CompanyData
+
+CompanyData
+│
+├── Public
+│
+└── IT
+```
+
+The share was hosted on the domain controller for lab purposes.
+
+---
+
+# Security Group Design
+
+Access was controlled through Active Directory security groups instead of individual user permissions.
+
+Example:
+
+```
+Users
+
+├── Erik.Admin
+│       |
+│       └── IT_Admins
+│
+└── Test.User
+        |
+        └── Employees
+```
+
+This allows permissions to be managed by group membership rather than manually assigning access to each user.
+
+---
+
+# SMB Share Configuration
+
+The SMB share was configured with broad share permissions:
+
+```
+Share Permissions:
+
+Everyone
+    Full Control
+```
+
+Access control was handled through NTFS permissions.
+
+This follows the common Windows administration practice of using NTFS permissions as the primary security layer.
+
+---
+
+# NTFS Permission Configuration
+
+## CompanyData Root Folder
+
+Purpose:
+
+* Container for department shares
+* Controlled access point
+
+Permissions:
+
+```
+Administrators
+    Full Control
+
+SYSTEM
+    Full Control
+
+IT_Admins
+    Full Control
+```
+
+---
+
+## Public Folder
+
+Purpose:
+
+* Shared location for standard users
+
+Permissions:
+
+```
+Employees
+    Modify
+
+IT_Admins
+    Full Control
+
+Administrators
+    Full Control
+```
+
+---
+
+## IT Folder
+
+Purpose:
+
+* Restricted IT department resources
+
+Permissions:
+
+```
+IT_Admins
+    Full Control
+
+Administrators
+    Full Control
+```
+
+Employees were intentionally excluded from this folder.
+
+---
+
+# Permission Flow
+
+Access is evaluated through both SMB and NTFS permissions:
+
+```
+User Login
+    |
+    |
+Active Directory Group Membership
+    |
+    |
+SMB Share Permissions
+    |
+    |
+NTFS Permissions
+    |
+    |
+Access Granted / Denied
+```
+
+The most restrictive permission combination determines the final access level.
+
+---
+
+# Testing
+
+Validation was performed by logging in with different domain accounts.
+
+## IT Administrator Account
+
+Expected Results:
+
+```
+\\DC01\CompanyData
+
+Access:
+✓ Public folder
+✓ IT folder
+✓ Administrative resources
+```
+
+---
+
+## Standard Employee Account
+
+Expected Results:
+
+```
+\\DC01\CompanyData
+
+Access:
+✓ Public folder
+✗ IT folder
+```
+
+---
+
+# Skills Demonstrated
+
+* Active Directory security group management
+* Windows Server file sharing
+* SMB configuration
+* NTFS permissions
+* Least privilege access control
+* Role-based access management
+* Server Core administration
+* Remote Windows administration
+
+---
+
+# Future Improvements
+
+Potential improvements for this environment:
+
+* Move file services to a dedicated File Server VM (FS01)
+* Implement Group Policy drive mappings
+* Configure department-based shares
+* Add auditing for file access
+* Implement Access-Based Enumeration
+* Manage permissions through PowerShell automation
+
+---
+
+# Summary
+
+This lab demonstrated how Windows environments use Active Directory groups, SMB shares, and NTFS permissions together to provide secure and scalable resource access.
+
+The configuration mirrors the foundation of file access management used in enterprise Windows environments.
