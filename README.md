@@ -18,8 +18,8 @@ This repository documents my ongoing enterprise-style Windows Server home lab bu
 - ✅ Active Directory installation
 - ✅ Administrator workstation
 - ✅ Organizational Units & Security Groups
-- ⏳ Group Policy
-- ⏳ File Server & NTFS Permissions
+- ✅ Group Policy
+- ✅ File Server & NTFS Permissions
 - ⏳ DHCP
 - ⏳ Printer Deployment
 - ⏳ PowerShell Automation
